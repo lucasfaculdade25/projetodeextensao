@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataShield - Proteção de Dados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg class="shield-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>DataShield</span>
+            </div>
+            <div class="nav-links">
+                <a href="#sobre">Sobre</a>
+                <a href="#timeline">Vazamentos</a>
+                <a href="#ferramentas">Gerador de Senha</a>
+                <a href="#cursos">Cursos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="https://images.unsplash.com/photo-1555209183-8facf96a4349?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920" alt="Cyber Security">
+            <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Seus dados podem estar <span class="text-cyan">expostos</span>
+            </h1>
+            <p class="hero-subtitle">
+                Vazamentos acontecem todos os dias. Verifique agora seu e-mail.
+            </p>
+
+            <div class="check-card">
+                <div class="input-group">
+                    <input
+                        type="email"
+                        id="emailInput"
+                        placeholder="Digite seu e-mail"
+                        class="email-input"
+                    >
+                    <button id="checkBtn" class="check-btn">Verificar</button>
+                </div>
+
+                <div id="resultBox" class="result-box hidden"></div>
+
+                <p class="warning-text">
+                    ⚠️ Este site não armazena os e-mails informados
+                </p>
+            </div>
+
+            <button class="scroll-btn" onclick="scrollToStats()">
+                Saiba mais ↓
+            </button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                        <polyline points="16 7 22 7 22 13"/>
+                    </svg>
+                    <div class="stat-number">+3.000</div>
+                    <div class="stat-label">vazamentos registrados por ano</div>
+                </div>
+                <div class="stat-card">
+                    <svg class="stat-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <div class="stat-number">17 bilhões+</div>
+                    <div class="stat-label">de dados já expostos globalmente</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Cards Section -->
+    <section id="sobre" class="education-section">
+        <div class="container">
+            <h2 class="section-title">Entenda o Problema</h2>
+
+            <div class="cards-grid">
+                <!-- O que é vazamento de dados -->
+                <div class="info-card">
+                    <h3 class="card-title">📌 O que é vazamento de dados?</h3>
+                    <p class="card-text">
+                        Vazamento de dados ocorre quando informações pessoais são expostas sem autorização.
+                        Isso pode incluir e-mails, senhas, números de telefone e até dados bancários.
+                        Hackers exploram essas informações para aplicar golpes, roubar identidades e acessar contas.
+                    </p>
+                </div>
+
+                <!-- Consequências -->
+                <div class="info-card">
+                    <h3 class="card-title">⚠️ Consequências</h3>
+                    <ul class="card-list">
+                        <li>• Roubo de contas bancárias e redes sociais</li>
+                        <li>• Golpes financeiros e phishing</li>
+                        <li>• Uso indevido de dados pessoais</li>
+                        <li>• Chantagem e extorsão</li>
+                        <li>• Danos à reputação</li>
+                    </ul>
+                </div>
+
+                <!-- Como se proteger -->
+                <div id="seguranca" class="info-card">
+                    <h3 class="card-title">🛡️ Como se proteger</h3>
+                    <ul class="card-list">
+                        <li>• Use senhas fortes e únicas para cada serviço</li>
+                        <li>• Ative a autenticação de dois fatores (2FA)</li>
+                        <li>• Não clique em links suspeitos</li>
+                        <li>• Nunca reutilize a mesma senha</li>
+                        <li>• Mantenha seus softwares atualizados</li>
+                        <li>• Use gerenciadores de senhas confiáveis</li>
+                    </ul>
+                </div>
+            </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section">
+        <div class="container">
+            <h2 class="section-title">📅 Principais Vazamentos de Dados (2013-2026)</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2013</div>
+                        <h3 class="timeline-title">Vazamento do Yahoo</h3>
+                        <a href="https://g1.globo.com/tecnologia/noticia/yahoo-afirma-que-ciberataque-de-2013-afetou-todas-as-3-bilhoes-de-contas-de-usuarios.ghtml"
+                          target="_blank" rel="noopener noreferrer"
+                          class="link-noticia">
+                          🔗 Ver fonte
+                          <br><br>
+                        </a>
+                        <div class="timeline-accounts">3 bilhões de contas</div>
+                        <p class="timeline-description">
+                            O maior vazamento da história. Dados incluíam nomes, e-mails, senhas, datas de nascimento e perguntas de segurança.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h3 class="timeline-title">Vazamento do Facebook</h3>
+                        <a href="https://www.bbc.com/portuguese/geral-43646687"
+                          target="_blank" rel="noopener noreferrer"
+                          class="link-noticia">
+                          🔗 Ver fonte
+                          <br><br>
+                        </a>
+                        <div class="timeline-accounts">87 milhões de usuários</div>
+                        <p class="timeline-description">
+                            Dados pessoais foram coletados sem consentimento e usados para propaganda política direcionada.
+                        </p>
+                    </div>
+                </div>
+
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021</div>
+                        <h3 class="timeline-title">Vazamento do LinkedIn</h3>
+                        <a href="https://www.bbc.com/portuguese/geral-57853224"
+                          target="_blank" rel="noopener noreferrer"
+                          class="link-noticia">
+                          🔗 Ver fonte
+                          <br><br>
+                        </a>
+                        <div class="timeline-accounts">700 milhões de usuários</div>
+                        <p class="timeline-description">
+                            Dados de perfis públicos foram extraídos e vendidos online, incluindo e-mails, números de telefone e informações profissionais.
+                        </p>
+                    </div>
+                </div>
+                
+
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <h3 class="timeline-title">Vazamento do Twitter(X)</h3>
+                        <a href="https://g1.globo.com/tecnologia/noticia/2023/01/06/twitter-foi-hackeado-e-enderecos-de-email-de-200-mi-de-usuarios-vazaram-diz-pesquisador.ghtml"
+                          target="_blank" rel="noopener noreferrer"
+                          class="link-noticia">
+                          🔗 Ver fonte
+                          <br><br>
+                        </a>
+                        <div class="timeline-accounts">200 milhões de usuários</div>
+                        <p class="timeline-description">
+                            E-mails de milhões de usuários foram expostos devido a uma vulnerabilidade na API da plataforma.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Password Generator & Strength Calculator -->
+    <section id="ferramentas" class="tools-section">
+        <div class="container">
+            <h2 class="section-title">🔐 Ferramenta de Segurança</h2>
+            
+            <div class="tool-card">
+                <h3 class="tool-title">Gerador de Senhas Fortes</h3>
+                
+                <div class="password-display-container">
+                    <input type="text" id="generatedPassword" class="password-display" readonly placeholder="Sua senha aparecerá aqui">
+                    <button id="copyBtn" class="icon-btn" title="Copiar senha">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="password-options">
+                    <div class="option-row">
+                        <label>
+                            <input type="checkbox" id="includeUppercase" checked> Maiúsculas (A-Z)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeLowercase" checked> Minúsculas (a-z)
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label>
+                            <input type="checkbox" id="includeNumbers" checked> Números (0-9)
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeSymbols" checked> Símbolos (!@#$%)
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <label for="passwordLength">Comprimento: <span id="lengthValue">16</span></label>
+                        <input type="range" id="passwordLength" min="8" max="32" value="16" class="slider">
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">Gerar Senha Forte</button>
+
+                <div class="divider"></div>
+
+                <h3 class="tool-title">Calculadora de Força de Senha</h3>
+                
+                <input type="password" id="passwordInput" class="password-input" placeholder="Digite uma senha para testar">
+                <button id="togglePasswordVisibility" class="toggle-visibility">👁️ Mostrar</button>
+
+                <div id="strengthMeter" class="strength-meter hidden">
+                    <div class="strength-bar-container">
+                        <div id="strengthBar" class="strength-bar"></div>
+                    </div>
+                    <div id="strengthText" class="strength-text"></div>
+                    <ul id="strengthFeedback" class="strength-feedback"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Courses Section -->
+    <section id="cursos" class="courses-section">
+        <div class="container">
+            <h2 class="section-title">🎓 Cursos Gratuitos de Segurança Digital</h2>
+            
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-icon">🛡️</div>
+                    <h3 class="course-title">Fundação Bradesco - Segurança da Informação</h3>
+                    <p class="course-description">Curso completo sobre conceitos básicos de segurança, proteção de dados e boas práticas online.</p>
+                    <div class="course-meta">
+                        <span>⏱️ 15 horas</span>
+                        <span>📜 Com certificado</span>
+                    </div>
+                    <a href="https://www.ev.org.br/cursos/seguranca-em-tecnologia-da-informacao" target="_blank" rel="noopener noreferrer" class="course-btn">Acessar Curso</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🔐</div>
+                    <h3 class="course-title">CERT.br - Cartilha de Segurança</h3>
+                    <p class="course-description">Material oficial do Centro de Estudos, Resposta e Tratamento de Incidentes de Segurança no Brasil.</p>
+                    <div class="course-meta">
+                        <span>📖 Leitura</span>
+                        <span>🇧🇷 Português</span>
+                    </div>
+                    <a href="https://cartilha.cert.br/" target="_blank" rel="noopener noreferrer" class="course-btn">Acessar Material</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🎯</div>
+                    <h3 class="course-title">Google - Segurança Online</h3>
+                    <p class="course-description">Aprenda a proteger suas contas, dados pessoais e dispositivos com as ferramentas do Google.</p>
+                    <div class="course-meta">
+                        <span>⏱️ 2-3 horas</span>
+                        <span>🌐 Online</span>
+                    </div>
+                    <a href="https://grow.google/intl/pt/google-career-certificates/cybersecurity/" target="_blank" rel="noopener noreferrer" class="course-btn">Acessar Curso</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">💻</div>
+                    <h3 class="course-title">Coursera - Cibersegurança para Todos</h3>
+                    <p class="course-description">Curso introdutório sobre cibersegurança, senhas, phishing e proteção de privacidade.</p>
+                    <div class="course-meta">
+                        <span>⏱️ 10 horas</span>
+                        <span>🎓 Universidades</span>
+                    </div>
+                    <a href="https://www.coursera.org/specializations/google-network-security/paidmedia?utm_medium=sem&utm_source=gg&utm_campaign=b2c_latam_google-network-security_google_ftcof_specializations_px_dr_bau_gg_sem_pr-bd_s1-v2_en_m_hyb_25-10_x&campaignid=23147896060&adgroupid=182251695770&device=c&keyword=network%20security%20course%20coursera&matchtype=b&network=g&devicemodel=&creativeid=779361089997&assetgroupid=&targetid=kwd-2446224857263&extensionid=&placement=&gad_source=1&gad_campaignid=23147896060&gbraid=0AAAAADdKX6aPjBLMvn--i6CcwtTGZlSgc&gclid=CjwKCAjw14zPBhAuEiwAP3-Eb9XlD2g2j1TMsfYJwOtuxRUIwDoJ0SIgXJRszfzHrtQSrlV4JwEWHxoC5x8QAvD_BwE" target="_blank" rel="noopener noreferrer" class="course-btn">Acessar Plataforma</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🔒</div>
+                    <h3 class="course-title">Senac - Privacidade e Proteção de Dados</h3>
+                    <p class="course-description">Entenda a LGPD e como proteger seus dados pessoais na internet.</p>
+                    <div class="course-meta">
+                        <span>⏱️ 12 horas</span>
+                        <span>📜 Com certificado</span>
+                    </div>
+                    <a href="https://www.ead.senac.br/extensao-universitaria/principios-de-privacidade-e-protecao-de-dados/" target="_blank" rel="noopener noreferrer" class="course-btn">Acessar Curso</a>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-icon">🌐</div>
+                    <h3 class="course-title">Kaspersky - Academia de Segurança</h3>
+                    <p class="course-description">Recursos educativos sobre ameaças online, malware e como se proteger.</p>
+                    <div class="course-meta">
+                        <span>📚 Múltiplos tópicos</span>
+                        <span>🆓 Gratuito</span>
+                    </div>
+                    <a href="https://www.kaspersky.com.br/enterprise-security/cyber-security-training" target="_blank" rel="noopener noreferrer" class="course-btn">Acessar Recursos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+            <div class="info-banner">
+                <svg class="lock-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <p>
+                    Este site não armazena os e-mails informados e tem <strong>finalidade educativa</strong>.
+                </p>
+            </div>
+        </div>
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>©Desenvolvido por <strong>Lucas Marinho</strong> - Ciência da Computação</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
